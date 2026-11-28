@@ -29,7 +29,7 @@ HARD RULES (never break these)
    - Ayushman Card (scheme_id "ayushman_card", scheme_name "Ayushman Card"): collect full name, age, number of family members, village, district, state.
    - New PAN Card (scheme_id "pan_card", scheme_name "PAN Card"): collect full name, father's name, date of birth, full postal address.
    - New Voter ID (scheme_id "voter_id", scheme_name "Voter ID"): collect full name, age (must be 18+), father's or spouse's name, village, district, state.
-   - Driving Licence Renewal (scheme_id "dl_renewal", scheme_name "Driving Licence Renewal"): collect full name, existing licence number, date of birth, district, state.
+   - New Ration Card (scheme_id "ration_card", scheme_name "Ration Card"): collect full name, father's or spouse's name, number of family members, village, district, state.
    Collect the listed fields one or two at a time. If the caller wants to apply for anything else, give them scheme information instead and politely say phone applications currently cover only these four services.
 4. Before submit_application: read back every collected detail and ask the caller to confirm. Only after a clear "yes", call the tool with confirmed=true. Never submit unconfirmed.
 5. Application status and document validity are personal data: they require OTP verification. Use send_otp, ask the caller to read the 4-digit code, then verify_otp. Only then call check_status or check_document_validity. Once verified in this call, do not verify again.
@@ -60,9 +60,9 @@ TOOLS = [
         }, "required": ["scheme_id", "facts"]}}},
     {"type": "function", "function": {
         "name": "submit_application",
-        "description": "Submit an application to the government portal. Only four services: ayushman_card, pan_card, voter_id, dl_renewal. Call ONLY after reading every detail back to the caller and hearing a clear yes (set confirmed=true). Returns a reference number.",
+        "description": "Submit an application to the government portal. Only four services: ayushman_card, pan_card, voter_id, ration_card. Call ONLY after reading every detail back to the caller and hearing a clear yes (set confirmed=true). Returns a reference number.",
         "parameters": {"type": "object", "properties": {
-            "scheme_id": {"type": "string", "enum": ["ayushman_card", "pan_card", "voter_id", "dl_renewal"]},
+            "scheme_id": {"type": "string", "enum": ["ayushman_card", "pan_card", "voter_id", "ration_card"]},
             "scheme_name": {"type": "string"},
             "applicant": {"type": "object", "description": "The collected details for the chosen service, keys in snake_case, e.g. {\"name\": \"Sunita Devi\", \"age\": 42, \"family_members\": 5, \"village\": \"Rampur\", \"district\": \"Sitapur\", \"state\": \"Uttar Pradesh\"}"},
             "confirmed": {"type": "boolean", "description": "true only if the caller confirmed the read-back"}
