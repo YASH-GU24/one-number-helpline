@@ -126,7 +126,7 @@ def submit_application(phone: str, scheme_id: str, scheme_name: str, applicant: 
     })
     _persist()
     return {"submitted": True, "reference": ref,
-            "message": "Application submitted to the (mock) government portal. Give the caller this reference number and tell them an SMS will follow."}
+            "message": "Application submitted to the (mock) government portal. Give the caller this reference number."}
 
 
 def request_certificate(phone: str, certificate_type: str, applicant: dict) -> dict:

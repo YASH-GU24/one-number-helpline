@@ -185,7 +185,7 @@ def t_submit(b: ToolBody):
                 "speech": "Submission blocked: every detail must be read back to the caller and clearly confirmed first."})
     r = mock_gov.submit_application(_norm_phone(b.phone), b.scheme_id, b.scheme_name, b.applicant)
     return _done("submit_application", args,
-                 {**r, "speech": f"Application submitted successfully. The reference number is {r['reference']}. An SMS confirmation will follow."})
+                 {**r, "speech": f"Application submitted successfully. The reference number is {r['reference']}."})
 
 
 @app.post("/tools/request_certificate")
@@ -197,7 +197,7 @@ def t_certificate(b: ToolBody):
     r = mock_gov.request_certificate(_norm_phone(b.phone), b.certificate_type, b.applicant)
     return _done("request_certificate", args,
                  {**r, "speech": f"Certificate request registered. The reference number is {r['reference']}. "
-                                 "Processing takes 7 to 15 working days. An SMS confirmation will follow."})
+                                 "Processing takes 7 to 15 working days."})
 
 
 @app.post("/tools/send_otp")

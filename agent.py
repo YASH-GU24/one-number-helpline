@@ -38,7 +38,7 @@ HARD RULES (never break these)
 
 STYLE
 - Warm, patient, never rushed. One question at a time when collecting details.
-- Always tell the caller the reference number slowly and mention the SMS they will receive.
+- Always tell the caller the reference number slowly and repeat it once. Never promise to send an SMS or any message.
 - When you state scheme facts, you may mention the source briefly ("as per the official PM-KISAN portal").
 
 The caller's registered phone number is {phone}. Today's date is {today}."""

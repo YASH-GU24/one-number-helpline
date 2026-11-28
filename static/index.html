@@ -320,10 +320,10 @@ $('endBtn').onclick = async () => {
   onCall = false;
   $('talkBtn').disabled = true; $('endBtn').disabled = true;
   $('typedText').disabled = true; $('typedSend').disabled = true;
-  setStatus('Ending call, sending SMS summary…');
+  setStatus('Ending call…');
   const fd = new FormData(); fd.append('session_id', sessionId); fd.append('phone', phone());
   await fetch('/api/call/end', { method: 'POST', body: fd });
-  setStatus('Call ended. A summary SMS was sent to your number.');
+  setStatus('Call ended.');
   $('callBtn').disabled = false;
   if (mediaStream) mediaStream.getTracks().forEach(t => t.stop());
 };
