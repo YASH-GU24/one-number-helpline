@@ -72,7 +72,7 @@ The agent explains the scheme, asks whether the connection is for an adult
 woman, and gives a clear verdict with the reason. Voiceover over the answer:
 
 > "It doesn't just read a FAQ — it asks the qualifying questions and gives a
-> verdict. This exact call passed Sarvam's automated evaluation."
+> verdict. This exact call passed automated call-quality evaluation."
 
 Hang up politely («बस, धन्यवाद») so the agent closes the call.
 
