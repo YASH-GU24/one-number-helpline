@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Number · Hackathon Deck</title>
+<style>
+  :root {
+    --saffron: #e8731a; --green: #1d7a46; --navy: #1b2a4a;
+    --bg: #f4f6fa; --card: #ffffff; --border: #e3e8f0;
+    --text: #22304a; --dim: #70809c; --gold: #b07a1e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0e1526; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  .slide {
+    width: 100vw; height: 100vh; display: none; flex-direction: column;
+    background: var(--bg); color: var(--text); padding: 64px 84px; position: relative; overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  .slide.dark { background: linear-gradient(115deg, #1b2a4a 0%, #243a63 55%, #1d4a35 100%); color: #fff; }
+  .slide.dark::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(900px 320px at 85% -10%, rgba(232,115,26,.35), transparent 65%),
+                radial-gradient(700px 280px at 10% 120%, rgba(29,122,70,.45), transparent 65%); }
+
+  .kicker { font-size: 15px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 14px; position: relative; }
+  h1 { font-size: 64px; line-height: 1.08; letter-spacing: -.5px; position: relative; }
+  h2 { font-size: 44px; line-height: 1.12; margin-bottom: 30px; color: var(--navy); position: relative; }
+  .dark h2 { color: #fff; }
+  .sub { font-size: 22px; color: var(--dim); margin-top: 18px; line-height: 1.5; max-width: 900px; position: relative; }
+  .dark .sub { color: #b9c5dd; }
+
+  .big-num { display: inline-block; margin-top: 44px; background: #fff; color: var(--navy); border-radius: 22px; padding: 22px 44px; box-shadow: 0 16px 48px rgba(0,0,0,.4); position: relative; }
+  .big-num .lab { display: block; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: var(--saffron); }
+  .big-num .num { font-size: 46px; font-weight: 900; letter-spacing: 1px; }
+  .big-num .hint { display: block; font-size: 15px; color: var(--dim); margin-top: 4px; }
+  .big-num .hint b { color: var(--navy); }
+  .live-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #e5484d; margin-right: 8px; animation: pulse 1.4s infinite; vertical-align: 2px; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(229,72,77,.6);} 50% { box-shadow: 0 0 0 9px rgba(229,72,77,0);} }
+
+  .cols { display: grid; gap: 22px; margin-top: 8px; position: relative; }
+  .cols.c2 { grid-template-columns: 1fr 1fr; }
+  .cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; box-shadow: 0 2px 12px rgba(27,42,74,.07); }
+  .card .ico { font-size: 34px; margin-bottom: 12px; }
+  .card h3 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
+  .card p { font-size: 16.5px; color: var(--dim); line-height: 1.55; }
+  .card b { color: var(--text); }
+
+  ul.points { list-style: none; margin-top: 6px; position: relative; }
+  ul.points li { font-size: 22px; line-height: 1.5; padding: 13px 0 13px 42px; position: relative; border-bottom: 1px solid var(--border); }
+  ul.points li:last-child { border-bottom: none; }
+  ul.points li::before { content: "▸"; position: absolute; left: 8px; color: var(--saffron); font-weight: 900; }
+  ul.points b { color: var(--navy); }
+  .dark ul.points li { border-color: rgba(255,255,255,.14); }
+  .dark ul.points b { color: #ffb067; }
+
+  .stat { text-align: center; padding: 30px 20px; }
+  .stat .v { font-size: 52px; font-weight: 900; color: var(--navy); }
+  .stat .v span { font-size: 26px; color: var(--saffron); }
+  .stat .k { font-size: 16px; color: var(--dim); margin-top: 8px; line-height: 1.45; }
+
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 26px; position: relative; }
+  .flow .node { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 16px; text-align: center; box-shadow: 0 2px 10px rgba(27,42,74,.07); }
+  .flow .node .ico { font-size: 30px; }
+  .flow .node h4 { font-size: 16.5px; color: var(--navy); margin-top: 8px; }
+  .flow .node p { font-size: 13px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
+  .flow .arr { align-self: center; font-size: 26px; color: var(--saffron); font-weight: 900; padding: 0 10px; }
+
+  .say { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 20px; font-size: 20px; margin-top: 14px; color: var(--text); position: relative; }
+  .say .en { display: block; font-size: 14px; color: var(--dim); margin-top: 4px; }
+
+  .foot { position: absolute; bottom: 26px; left: 84px; right: 84px; display: flex; justify-content: space-between; font-size: 13px; color: var(--dim); }
+  .dark .foot { color: #8fa0c0; }
+  .foot b { color: var(--saffron); }
+
+  .counter { position: fixed; bottom: 14px; right: 20px; z-index: 10; font-size: 12px; color: #8fa0c0; background: rgba(14,21,38,.75); border-radius: 20px; padding: 5px 13px; font-family: ui-monospace, Menlo, monospace; }
+
+  @media print {
+    .counter { display: none; }
+    .slide { display: flex !important; page-break-after: always; width: 100%; height: 100vh; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 · TITLE -->
+<section class="slide dark active">
+  <div style="margin:auto; text-align:center; position:relative;">
+    <div class="kicker">Built on Sarvam AI · Live right now</div>
+    <h1><span style="color:#ffb067">One Number</span> · <span style="color:#7fd8a4">सरकारी सेवाओं की हेल्पलाइन</span></h1>
+    <p class="sub" style="margin-left:auto;margin-right:auto;">Every government service. One phone call.<br>Any phone, any language, no internet, no app.</p>
+    <div class="big-num">
+      <span class="lab"><span class="live-dot"></span>CALL NOW</span>
+      <span class="num">📞 0 7965 861481</span>
+      <span class="hint">or dial <b>+91 7965 861481</b></span>
+    </div>
+  </div>
+  <div class="foot"><span>One Number</span><span>Voice AI helpline for Indian government services</span></div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h2>India's services went digital.<br>Half of India didn't.</h2>
+  <ul class="points">
+    <li><b>~40% of Indians are offline</b> and crores more are on feature phones. Portals and apps simply don't reach them.</li>
+    <li>Every service has <b>its own portal, its own app, its own helpline</b>: a maze even for the digitally fluent.</li>
+    <li>Forms and websites assume <b>English and literacy</b>. Welfare schemes go unclaimed because people don't know they exist or whether they qualify.</li>
+    <li>The people who <b>need government schemes the most</b> are the least equipped to navigate them.</li>
+  </ul>
+  <div class="foot"><span>One Number</span><span>2</span></div>
+</section>
+
+<!-- 3 · SOLUTION -->
+<section class="slide dark">
+  <div class="kicker">The solution</div>
+  <h2>One phone number that <span style="color:#ffb067">does the work</span>,<br>not just answers questions.</h2>
+  <ul class="points">
+    <li>Call an <b>ordinary phone number</b> from any phone. A ₹1,000 feature phone works.</li>
+    <li>Speak <b>in your own language</b>. The agent understands, asks follow-up questions, and fills the forms for you.</li>
+    <li>It's <b>transactional</b>: it files applications, verifies identity with OTP, checks eligibility, and tracks status, end to end, in one call.</li>
+    <li><b>No app. No internet. No literacy barrier.</b> If you can make a phone call, you can use every service.</li>
+  </ul>
+  <div class="foot"><span>One Number</span><span>3</span></div>
+</section>
+
+<!-- 4 · WHAT IT DOES -->
+<section class="slide">
+  <div class="kicker">Live today</div>
+  <h2>What you can do in one call</h2>
+  <div class="cols c3">
+    <div class="card"><div class="ico">📝</div><h3>Apply for services</h3><p><b>Ayushman Card · PAN Card · Voter ID · Ration Card.</b> The agent collects every field conversationally, confirms, submits, and reads back a reference number.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Scheme information</h3><p>Ask about <b>any government scheme</b>: benefits, documents needed, and how to apply, answered from a live, editable knowledge base.</p></div>
+    <div class="card"><div class="ico">✅</div><h3>Eligibility checks</h3><p>The agent asks the qualifying questions and gives a <b>clear verdict with reasons</b>: "you qualify" or "you don't, because…".</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Track applications</h3><p>Status lookup by phone number or reference, with <b>OTP verification</b> before private details are shared.</p></div>
+    <div class="card"><div class="ico">📄</div><h3>Document validity</h3><p>Check when your driving licence, ration card or certificates <b>expire</b>, and get told if renewal is due.</p></div>
+    <div class="card"><div class="ico">🖥️</div><h3>Live dashboard</h3><p>Every submission appears on a <b>real-time web dashboard</b> the moment the call ends. Watch it happen during the demo.</p></div>
+  </div>
+  <div class="foot"><span>One Number</span><span>4</span></div>
+</section>
+
+<!-- 5 · TRY IT -->
+<section class="slide dark">
+  <div class="kicker">Don't take our word for it</div>
+  <h2>Call it yourself, right now.</h2>
+  <div style="position:relative;">
+    <div class="big-num" style="margin-top:10px;">
+      <span class="lab"><span class="live-dot"></span>LIVE</span>
+      <span class="num">📞 0 7965 861481</span>
+      <span class="hint">or dial <b>+91 7965 861481</b></span>
+    </div>
+    <p class="sub" style="margin-top:30px;">Try saying:</p>
+    <div class="say">«मुझे नया राशन कार्ड बनवाना है»<span class="en">"I want a new ration card". Watch it appear on the dashboard</span></div>
+    <div class="say">«क्या मैं उज्ज्वला योजना के लिए eligible हूँ?»<span class="en">"Am I eligible for Ujjwala Yojana?" It asks follow-ups and gives a verdict</span></div>
+    <div class="say">«मेरी application का status क्या है?»<span class="en">"What's my application status?" OTP-verified lookup</span></div>
+    <p class="sub" style="margin-top:24px;">Dashboard: <b style="color:#7fd8a4">one-number-helpline.onrender.com</b></p>
+  </div>
+  <div class="foot"><span>One Number</span><span>5</span></div>
+</section>
+
+<!-- 6 · HOW IT WORKS -->
+<section class="slide">
+  <div class="kicker">Under the hood</div>
+  <h2>How it works</h2>
+  <div class="flow">
+    <div class="node"><div class="ico">📞</div><h4>Any phone</h4><p>PSTN call. Feature phone, no internet</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ico">🧠</div><h4>Sarvam voice agent</h4><p>Indic speech-to-text · LLM reasoning · natural Hindi TTS (Sarika)</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ico">🔧</div><h4>7 live tools</h4><p>submit · verify OTP · status · eligibility · schemes · documents</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ico">☁️</div><h4>FastAPI on Render</h4><p>Cloud-hosted backend + real-time dashboard</p></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="ico">🏛️</div><h4>Gov portal (mock)</h4><p>Applications, OTP SMS, documents, statuses</p></div>
+  </div>
+  <div class="cols c2" style="margin-top:26px;">
+    <div class="card"><div class="ico">📚</div><h3>Live knowledge base</h3><p>Schemes are stored in an <b>editable knowledge base with a web editor</b>. Change a scheme's details and the very next phone call answers with the new information. No redeploy, no retraining.</p></div>
+    <div class="card"><div class="ico">🔁</div><h3>Same brain everywhere</h3><p>The browser demo and the phone line share <b>one backend and one knowledge base</b>: what judges see on screen is exactly what callers hear.</p></div>
+  </div>
+  <div class="foot"><span>One Number</span><span>6</span></div>
+</section>
+
+<!-- 7 · PROOF -->
+<section class="slide">
+  <div class="kicker">Measured on real calls, tonight</div>
+  <h2>It's not a concept. It's answering calls.</h2>
+  <div class="cols c3">
+    <div class="card stat"><div class="v">0.3<span>s</span></div><div class="k">average agent response time on live phone calls</div></div>
+    <div class="card stat"><div class="v">2<span>m</span> 43<span>s</span></div><div class="k">to complete a full ration card application, end to end, in Hindi</div></div>
+    <div class="card stat"><div class="v">✓<span> passed</span></div><div class="k">Sarvam's automated call evaluation: "caller need met"</div></div>
+  </div>
+  <div class="cols c3" style="margin-top:22px;">
+    <div class="card stat"><div class="v">₹4.6<span>/min</span></div><div class="k">all-in running cost. A full application costs less than a bus ticket</div></div>
+    <div class="card stat"><div class="v">2<span>+</span></div><div class="k">languages demonstrated live (Hindi + English), on a stack built for 11+ Indian languages</div></div>
+    <div class="card stat"><div class="v">24<span>/7</span></div><div class="k">no queues, no office hours, no "please visit the nearest centre"</div></div>
+  </div>
+  <div class="foot"><span>One Number</span><span>7</span></div>
+</section>
+
+<!-- 8 · WHY IT WINS -->
+<section class="slide dark">
+  <div class="kicker">Why this matters</div>
+  <h2>A platform, not a demo</h2>
+  <ul class="points">
+    <li><b>Live today</b>: a real phone number anyone in India can dial during judging, not a simulated video.</li>
+    <li><b>Transactional, not informational</b>: most voice bots answer FAQs; this one completes applications with verification.</li>
+    <li><b>Reaches the unreached</b>: built for the 55+ crore Indians that portals and apps leave behind.</li>
+    <li><b>Domain-agnostic by design</b>: swap the knowledge base and tools and the same engine becomes a bank's, hospital's, or utility's helpline.</li>
+    <li><b>Clear path to production</b>: the mock portal maps one-to-one onto real APIs: UMANG, DigiLocker, API Setu.</li>
+  </ul>
+  <div class="foot"><span>One Number</span><span>8</span></div>
+</section>
+
+<!-- 9 · ROADMAP -->
+<section class="slide">
+  <div class="kicker">What's next</div>
+  <h2>From demo to district</h2>
+  <div class="cols c3">
+    <div class="card"><div class="ico">🔌</div><h3>Real integrations</h3><p>Replace the mock portal with <b>UMANG / API Setu / DigiLocker</b> connections; Aadhaar-based verification for sensitive flows.</p></div>
+    <div class="card"><div class="ico">🗣️</div><h3>Every Indian language</h3><p>Sarvam's stack covers <b>11+ Indian languages</b>: the same agent, localized knowledge base per state.</p></div>
+    <div class="card"><div class="ico">📱</div><h3>Follow-up channels</h3><p>SMS confirmations with reference numbers, <b>WhatsApp status updates</b>, and scheduled callback reminders for renewals.</p></div>
+  </div>
+  <p class="sub" style="margin-top:30px;">The pitch to a state government is one sentence: <b style="color:var(--navy)">"Give your citizens one number to call for everything."</b></p>
+  <div class="foot"><span>One Number</span><span>9</span></div>
+</section>
+
+<!-- 10 · CLOSE -->
+<section class="slide dark">
+  <div style="margin:auto; text-align:center; position:relative;">
+    <h1 style="font-size:56px;"><span style="color:#ffb067">हर सेवा,</span> <span style="color:#7fd8a4">एक नंबर पर।</span></h1>
+    <p class="sub" style="margin:18px auto 0;">Every service, on one number.</p>
+    <div class="big-num">
+      <span class="lab"><span class="live-dot"></span>CALL NOW</span>
+      <span class="num">📞 0 7965 861481</span>
+      <span class="hint">or dial <b>+91 7965 861481</b></span>
+    </div>
+    <p class="sub" style="margin:26px auto 0; font-size:17px;">One Number · built on Sarvam AI · dashboard at one-number-helpline.onrender.com</p>
+  </div>
+  <div class="foot"><span>One Number</span><span>10</span></div>
+</section>
+
+<div class="counter" id="counter">1 / 10</div>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let cur = 0;
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+  document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+}
+document.addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+document.addEventListener('click', e => { if (!e.target.closest('a')) show(cur + 1); });
+show(parseInt(new URLSearchParams(location.search).get('slide') || '1', 10) - 1);
+</script>
+</body>
+</html>
