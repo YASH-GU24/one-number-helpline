@@ -15,8 +15,9 @@ from agent import get_session, SESSIONS
 
 app = FastAPI(title="One Number Helpline")
 
+# Exact greeting the live phone agent plays.
 GREETINGS = {
-    "hi-IN": "नमस्ते! सरकारी सेवा हेल्पलाइन में आपका स्वागत है। मैं सेवा सहायक बोल रही हूँ। बताइए, मैं आपकी क्या मदद कर सकती हूँ?",
+    "hi-IN": "वन नंबर सरकारी सेवाओं की हेल्पलाइन में आपका स्वागत है। मैं सेवा सहायक हूँ। बताइए, आज मैं आपकी कैसे मदद कर सकती हूँ?",
 }
 
 
