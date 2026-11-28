@@ -1,0 +1,134 @@
+{
+  "pm-kisan": {
+    "scheme_name": "PM-KISAN",
+    "required_facts": {
+      "owns_cultivable_land": "Does the caller's family own cultivable land? (true/false)",
+      "pays_income_tax": "Does any family member pay income tax? (true/false)",
+      "govt_employee": "Is any family member a serving or retired government employee? (true/false)",
+      "monthly_pension_inr": "Monthly pension received by any family member in rupees (0 if none)"
+    },
+    "rules": [
+      {
+        "fact": "owns_cultivable_land",
+        "op": "eq",
+        "value": true,
+        "pass": "Family owns cultivable land",
+        "fail": "PM-KISAN is only for families that own cultivable land"
+      },
+      {
+        "fact": "pays_income_tax",
+        "op": "eq",
+        "value": false,
+        "pass": "No family member pays income tax",
+        "fail": "Families with an income tax payer are excluded from PM-KISAN"
+      },
+      {
+        "fact": "govt_employee",
+        "op": "eq",
+        "value": false,
+        "pass": "No family member is a government employee",
+        "fail": "Families of serving/retired government employees are excluded from PM-KISAN"
+      },
+      {
+        "fact": "monthly_pension_inr",
+        "op": "lt",
+        "value": 10000,
+        "pass": "No family member receives a pension of Rs 10,000 or more",
+        "fail": "Families where a member receives a pension of Rs 10,000+ per month are excluded"
+      }
+    ]
+  },
+  "ignoaps": {
+    "scheme_name": "Indira Gandhi National Old Age Pension (IGNOAPS)",
+    "required_facts": {
+      "age": "Caller's age in years",
+      "bpl_card": "Does the household have a BPL (below poverty line) card? (true/false)"
+    },
+    "rules": [
+      {
+        "fact": "age",
+        "op": "gte",
+        "value": 60,
+        "pass": "Age is 60 or above",
+        "fail": "The old age pension starts at age 60"
+      },
+      {
+        "fact": "bpl_card",
+        "op": "eq",
+        "value": true,
+        "pass": "Household is below the poverty line (BPL)",
+        "fail": "IGNOAPS is only for BPL households"
+      }
+    ]
+  },
+  "pmuy": {
+    "scheme_name": "PM Ujjwala Yojana",
+    "required_facts": {
+      "is_adult_woman": "Is the applicant a woman aged 18 or above? (true/false)",
+      "household_has_lpg": "Does the household already have an LPG connection? (true/false)",
+      "is_poor_household": "Is the household poor (BPL/antyodaya/SECC-listed/PMAY beneficiary)? (true/false)"
+    },
+    "rules": [
+      {
+        "fact": "is_adult_woman",
+        "op": "eq",
+        "value": true,
+        "pass": "Applicant is an adult woman",
+        "fail": "The Ujjwala connection is issued in the name of an adult woman of the household"
+      },
+      {
+        "fact": "household_has_lpg",
+        "op": "eq",
+        "value": false,
+        "pass": "Household has no existing LPG connection",
+        "fail": "Households that already have an LPG connection are not eligible"
+      },
+      {
+        "fact": "is_poor_household",
+        "op": "eq",
+        "value": true,
+        "pass": "Household qualifies as a poor household",
+        "fail": "Ujjwala is targeted at poor households (BPL, antyodaya, SECC-listed, or similar)"
+      }
+    ]
+  },
+  "pmay-g": {
+    "scheme_name": "PM Awaas Yojana - Gramin",
+    "required_facts": {
+      "lives_in_rural_area": "Does the caller live in a rural area (village)? (true/false)",
+      "has_pucca_house": "Does the family already own a pucca (permanent) house? (true/false)",
+      "pays_income_tax": "Does any family member pay income tax? (true/false)",
+      "owns_motor_vehicle": "Does the family own a motorised 3/4-wheeler vehicle? (true/false)"
+    },
+    "rules": [
+      {
+        "fact": "lives_in_rural_area",
+        "op": "eq",
+        "value": true,
+        "pass": "Caller lives in a rural area",
+        "fail": "PMAY-Gramin covers rural areas; urban residents should look at PMAY-Urban"
+      },
+      {
+        "fact": "has_pucca_house",
+        "op": "eq",
+        "value": false,
+        "pass": "Family does not own a pucca house",
+        "fail": "Families that already own a pucca house are not eligible"
+      },
+      {
+        "fact": "pays_income_tax",
+        "op": "eq",
+        "value": false,
+        "pass": "No family member pays income tax",
+        "fail": "Income tax payers are excluded from PMAY-G"
+      },
+      {
+        "fact": "owns_motor_vehicle",
+        "op": "eq",
+        "value": false,
+        "pass": "Family owns no motorised 3/4-wheeler",
+        "fail": "Families owning a motorised 3/4-wheeler are excluded from PMAY-G"
+      }
+    ]
+  }
+}

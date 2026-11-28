@@ -1,0 +1,13 @@
+# secrets
+.env
+
+# python
+__pycache__/
+.venv/
+*.pyc
+
+# runtime state (use a Render disk mounted at /app/data to persist it)
+data/state.json
+
+# os
+.DS_Store
