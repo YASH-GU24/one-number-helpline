@@ -38,6 +38,8 @@
 
   /* ---- call panel ---- */
   .callbody { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .note { background: #fdf6ec; border: 1px solid #f0dfbf; border-radius: 10px; padding: 9px 13px; font-size: 12.5px; line-height: 1.5; color: #7a5c1e; }
+  .note b { color: var(--navy); white-space: nowrap; }
   .row { display: flex; gap: 10px; }
   input, select { background: #f8fafd; border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 14px; outline: none; }
   input:focus, select:focus { border-color: var(--saffron); }
@@ -120,6 +122,7 @@
   <section class="panel">
     <h2>Talk to the agent</h2>
     <div class="callbody">
+      <div class="note">💡 This is a browser preview. For the best experience, call <b>0 7965 861481</b> directly from your phone.</div>
       <div class="row">
         <input id="phone" type="tel" placeholder="Your mobile number" value="+91 98765 43210">
       </div>
