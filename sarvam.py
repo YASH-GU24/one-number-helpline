@@ -7,8 +7,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 API_KEY = os.environ.get("sarvam_key") or os.environ.get("SARVAM_KEY")
-if not API_KEY:
-    raise RuntimeError("sarvam_key not found in .env")
+
+KEY_MISSING_MSG = ("Sarvam API key not set. Copy .env.example to .env and add your "
+                   "sarvam_key to enable voice and chat features.")
+
+
+class KeyMissingError(RuntimeError):
+    pass
+
+
+def _require_key():
+    if not API_KEY:
+        raise KeyMissingError(KEY_MISSING_MSG)
 
 BASE = "https://api.sarvam.ai"
 CHAT_MODEL = "sarvam-105b"
@@ -23,6 +33,7 @@ DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 
 def speech_to_text(wav_bytes: bytes) -> dict:
     """Transcribe audio. Returns {transcript, language_code}."""
+    _require_key()
     r = _client.post(
         f"{BASE}/speech-to-text",
         headers={"api-subscription-key": API_KEY},
@@ -39,6 +50,7 @@ def speech_to_text(wav_bytes: bytes) -> dict:
 
 def chat(messages: list, tools: list | None = None, temperature: float = 0.3) -> dict:
     """One chat completion. Returns the assistant message dict."""
+    _require_key()
     body = {
         "model": CHAT_MODEL,
         "messages": messages,
@@ -59,6 +71,7 @@ def chat(messages: list, tools: list | None = None, temperature: float = 0.3) ->
 
 def text_to_speech(text: str, language_code: str | None = None) -> str:
     """Synthesize speech. Returns base64-encoded WAV."""
+    _require_key()
     text = text.strip()[:1400]
     if not text:
         return ""

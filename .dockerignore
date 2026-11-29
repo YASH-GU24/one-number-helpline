@@ -1,0 +1,8 @@
+.env
+.venv
+.git
+__pycache__
+*.pyc
+data/state.json
+demo
+.DS_Store

@@ -39,7 +39,11 @@ def start_call(session_id: str = Form(...), phone: str = Form(...)):
     greeting = GREETINGS["hi-IN"]
     s.messages.append({"role": "assistant", "content": greeting})
     s.log("agent", text=greeting)
-    audio = sarvam.text_to_speech(greeting, "hi-IN")
+    try:
+        audio = sarvam.text_to_speech(greeting, "hi-IN")
+    except sarvam.KeyMissingError:
+        return {"reply": f"⚠️ {sarvam.KEY_MISSING_MSG} The dashboard and knowledge base still work.",
+                "audio": ""}
     return {"reply": greeting, "audio": audio}
 
 
@@ -48,21 +52,24 @@ async def turn(session_id: str = Form(...), phone: str = Form(...),
                audio: UploadFile | None = File(None), text: str | None = Form(None)):
     s = get_session(session_id, phone)
 
-    if audio is not None:
-        stt = sarvam.speech_to_text(await audio.read())
-        user_text = stt["transcript"].strip()
-        lang = stt["language_code"]
-        if not user_text:
-            msg = "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। कृपया फिर से बोलिए।"
-            return {"user_text": "", "reply": msg, "audio": sarvam.text_to_speech(msg, "hi-IN")}
-    else:
-        user_text = (text or "").strip()
-        lang = None
-        if not user_text:
-            return JSONResponse({"error": "empty turn"}, status_code=400)
+    try:
+        if audio is not None:
+            stt = sarvam.speech_to_text(await audio.read())
+            user_text = stt["transcript"].strip()
+            lang = stt["language_code"]
+            if not user_text:
+                msg = "माफ़ कीजिए, आवाज़ साफ़ नहीं आई। कृपया फिर से बोलिए।"
+                return {"user_text": "", "reply": msg, "audio": sarvam.text_to_speech(msg, "hi-IN")}
+        else:
+            user_text = (text or "").strip()
+            lang = None
+            if not user_text:
+                return JSONResponse({"error": "empty turn"}, status_code=400)
 
-    reply = s.turn(user_text)
-    audio_b64 = sarvam.text_to_speech(reply, None)  # language inferred from script
+        reply = s.turn(user_text)
+        audio_b64 = sarvam.text_to_speech(reply, None)  # language inferred from script
+    except sarvam.KeyMissingError:
+        return {"user_text": text or "", "reply": f"⚠️ {sarvam.KEY_MISSING_MSG}", "audio": ""}
     return {
         "user_text": user_text,
         "detected_language": lang,
