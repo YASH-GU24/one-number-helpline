@@ -11,12 +11,14 @@
     --text: #22304a; --dim: #70809c; --gold: #b07a1e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; background: #0e1526; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body { background: #0e1526; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
 
+  /* ---------- slide frame: fixed 1280x800 canvas, scaled to fit screen ---------- */
   .slide {
-    width: 100vw; height: 100vh; display: none; flex-direction: column;
-    background: var(--bg); color: var(--text); padding: 64px 84px; position: relative; overflow: hidden;
+    width: 1280px; height: 800px; display: none; flex-direction: column;
+    background: var(--bg); color: var(--text); padding: 56px 72px 64px; position: relative; overflow: hidden;
   }
+  body.screen .slide { position: absolute; top: 50%; left: 50%; transform-origin: center; }
   .slide.active { display: flex; }
 
   .slide.dark { background: linear-gradient(115deg, #1b2a4a 0%, #243a63 55%, #1d4a35 100%); color: #fff; }
@@ -24,64 +26,83 @@
     background: radial-gradient(900px 320px at 85% -10%, rgba(232,115,26,.35), transparent 65%),
                 radial-gradient(700px 280px at 10% 120%, rgba(29,122,70,.45), transparent 65%); }
 
-  .kicker { font-size: 15px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 14px; position: relative; }
-  h1 { font-size: 64px; line-height: 1.08; letter-spacing: -.5px; position: relative; }
-  h2 { font-size: 44px; line-height: 1.12; margin-bottom: 30px; color: var(--navy); position: relative; }
-  .dark h2 { color: #fff; }
-  .sub { font-size: 22px; color: var(--dim); margin-top: 18px; line-height: 1.5; max-width: 900px; position: relative; }
-  .dark .sub { color: #b9c5dd; }
+  .tricolor { position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--saffron) 0 33.3%, #f6f6f0 33.3% 66.6%, var(--green) 66.6% 100%); }
 
-  .big-num { display: inline-block; margin-top: 44px; background: #fff; color: var(--navy); border-radius: 22px; padding: 22px 44px; box-shadow: 0 16px 48px rgba(0,0,0,.4); position: relative; }
-  .big-num .lab { display: block; font-size: 13px; font-weight: 800; letter-spacing: 3px; color: var(--saffron); }
-  .big-num .num { font-size: 46px; font-weight: 900; letter-spacing: 1px; }
-  .big-num .hint { display: block; font-size: 15px; color: var(--dim); margin-top: 4px; }
+  .kicker { font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--saffron); margin-bottom: 12px; position: relative; }
+  h1 { font-size: 58px; line-height: 1.08; letter-spacing: -.5px; position: relative; }
+  h2 { font-size: 40px; line-height: 1.12; margin-bottom: 24px; color: var(--navy); position: relative; }
+  .dark h2 { color: #fff; }
+  .sub { font-size: 20px; color: var(--dim); margin-top: 16px; line-height: 1.5; max-width: 880px; position: relative; }
+  .dark .sub { color: #b9c5dd; }
+  .accent { color: var(--saffron); }
+  .accent2 { color: #7fd8a4; }
+
+  .big-num { display: inline-block; margin-top: 36px; background: #fff; color: var(--navy); border-radius: 20px; padding: 18px 40px; box-shadow: 0 16px 48px rgba(0,0,0,.4); position: relative; }
+  .big-num .lab { display: block; font-size: 12px; font-weight: 800; letter-spacing: 3px; color: var(--saffron); }
+  .big-num .num { font-size: 40px; font-weight: 900; letter-spacing: 1px; }
+  .big-num .hint { display: block; font-size: 14px; color: var(--dim); margin-top: 3px; }
   .big-num .hint b { color: var(--navy); }
-  .live-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #e5484d; margin-right: 8px; animation: pulse 1.4s infinite; vertical-align: 2px; }
+  .live-dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #e5484d; margin-right: 8px; vertical-align: 1px; }
+  body.screen .live-dot { animation: pulse 1.4s infinite; }
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(229,72,77,.6);} 50% { box-shadow: 0 0 0 9px rgba(229,72,77,0);} }
 
-  .cols { display: grid; gap: 22px; margin-top: 8px; position: relative; }
+  .cols { display: grid; gap: 18px; margin-top: 6px; position: relative; }
   .cols.c2 { grid-template-columns: 1fr 1fr; }
   .cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
 
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px 28px; box-shadow: 0 2px 12px rgba(27,42,74,.07); }
-  .card .ico { font-size: 34px; margin-bottom: 12px; }
-  .card h3 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
-  .card p { font-size: 16.5px; color: var(--dim); line-height: 1.55; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; box-shadow: 0 2px 12px rgba(27,42,74,.07); border-top: 3px solid var(--saffron); }
+  .card:nth-child(2n) { border-top-color: var(--green); }
+  .card:nth-child(3n) { border-top-color: var(--navy); }
+  .card .ico { font-size: 28px; margin-bottom: 8px; }
+  .card h3 { font-size: 18.5px; color: var(--navy); margin-bottom: 6px; }
+  .card p { font-size: 14.5px; color: var(--dim); line-height: 1.5; }
   .card b { color: var(--text); }
 
-  ul.points { list-style: none; margin-top: 6px; position: relative; }
-  ul.points li { font-size: 22px; line-height: 1.5; padding: 13px 0 13px 42px; position: relative; border-bottom: 1px solid var(--border); }
+  ul.points { list-style: none; margin-top: 4px; position: relative; }
+  ul.points li { font-size: 20.5px; line-height: 1.45; padding: 12px 0 12px 38px; position: relative; border-bottom: 1px solid var(--border); }
   ul.points li:last-child { border-bottom: none; }
-  ul.points li::before { content: "▸"; position: absolute; left: 8px; color: var(--saffron); font-weight: 900; }
+  ul.points li::before { content: "▸"; position: absolute; left: 6px; color: var(--saffron); font-weight: 900; }
   ul.points b { color: var(--navy); }
   .dark ul.points li { border-color: rgba(255,255,255,.14); }
   .dark ul.points b { color: #ffb067; }
 
-  .stat { text-align: center; padding: 30px 20px; }
-  .stat .v { font-size: 52px; font-weight: 900; color: var(--navy); }
-  .stat .v span { font-size: 26px; color: var(--saffron); }
-  .stat .k { font-size: 16px; color: var(--dim); margin-top: 8px; line-height: 1.45; }
+  .stat { text-align: center; padding: 24px 16px; }
+  .stat .v { font-size: 46px; font-weight: 900; color: var(--navy); }
+  .stat .v span { font-size: 23px; color: var(--saffron); }
+  .stat .k { font-size: 14.5px; color: var(--dim); margin-top: 7px; line-height: 1.45; }
 
-  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 26px; position: relative; }
-  .flow .node { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 16px; text-align: center; box-shadow: 0 2px 10px rgba(27,42,74,.07); }
-  .flow .node .ico { font-size: 30px; }
-  .flow .node h4 { font-size: 16.5px; color: var(--navy); margin-top: 8px; }
-  .flow .node p { font-size: 13px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
-  .flow .arr { align-self: center; font-size: 26px; color: var(--saffron); font-weight: 900; padding: 0 10px; }
+  .flow { display: flex; align-items: stretch; margin-top: 20px; position: relative; }
+  .flow .node { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 12px; text-align: center; box-shadow: 0 2px 10px rgba(27,42,74,.07); }
+  .flow .node .ico { font-size: 26px; }
+  .flow .node h4 { font-size: 15px; color: var(--navy); margin-top: 7px; }
+  .flow .node p { font-size: 12px; color: var(--dim); margin-top: 5px; line-height: 1.45; }
+  .flow .arr { align-self: center; font-size: 22px; color: var(--saffron); font-weight: 900; padding: 0 8px; }
 
-  .say { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--green); border-radius: 12px; padding: 14px 20px; font-size: 20px; margin-top: 14px; color: var(--text); position: relative; }
-  .say .en { display: block; font-size: 14px; color: var(--dim); margin-top: 4px; }
+  .say { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--green); border-radius: 12px; padding: 12px 18px; font-size: 18px; margin-top: 12px; color: var(--text); position: relative; }
+  .say .en { display: block; font-size: 13px; color: var(--dim); margin-top: 3px; }
 
-  .foot { position: absolute; bottom: 26px; left: 84px; right: 84px; display: flex; justify-content: space-between; font-size: 13px; color: var(--dim); }
+  .story { position: relative; margin-top: 4px; }
+  .story .opt { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 22px; margin-top: 12px; font-size: 20px; color: var(--text); }
+  .story .opt .ico { font-size: 28px; }
+  .story .opt.bad { opacity: .75; }
+  .story .opt.bad s { color: var(--dim); }
+  .story .opt.good { border: 2px solid var(--green); background: #f0faf4; font-weight: 700; box-shadow: 0 8px 24px rgba(29,122,70,.15); }
+  .story .opt.good .time { margin-left: auto; background: var(--green); color: #fff; border-radius: 20px; padding: 5px 14px; font-size: 15px; white-space: nowrap; }
+
+  .foot { position: absolute; bottom: 22px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
   .dark .foot { color: #8fa0c0; }
-  .foot b { color: var(--saffron); }
 
-  .counter { position: fixed; bottom: 14px; right: 20px; z-index: 10; font-size: 12px; color: #8fa0c0; background: rgba(14,21,38,.75); border-radius: 20px; padding: 5px 13px; font-family: ui-monospace, Menlo, monospace; }
+  .counter { position: fixed; bottom: 14px; right: 20px; z-index: 10; font-size: 12px; color: #8fa0c0; background: rgba(14,21,38,.75); border-radius: 20px; padding: 5px 13px; font-family: ui-monospace, Menlo, monospace; display: none; }
+  body.screen .counter { display: block; }
 
+  /* ---------- print: one fixed-size page per slide, no scaling ---------- */
+  @page { size: 13.334in 8.334in; margin: 0; }
   @media print {
-    .counter { display: none; }
-    .slide { display: flex !important; page-break-after: always; width: 100%; height: 100vh; }
-    body { background: #fff; }
+    html, body { background: #fff; }
+    .slide { display: flex !important; page-break-after: always; break-inside: avoid; }
+    .slide:last-of-type { page-break-after: avoid; }
+    body.screen .slide { position: static; transform: none !important; }
   }
 </style>
 </head>
@@ -91,7 +112,7 @@
 <section class="slide dark active">
   <div style="margin:auto; text-align:center; position:relative;">
     <div class="kicker">Voice AI helpline · Live right now</div>
-    <h1><span style="color:#ffb067">One Number</span> · <span style="color:#7fd8a4">सरकारी सेवाओं की हेल्पलाइन</span></h1>
+    <h1><span class="accent">One Number</span> · <span class="accent2">सरकारी सेवाओं की हेल्पलाइन</span></h1>
     <p class="sub" style="margin-left:auto;margin-right:auto;">Every government service. One phone call.<br>Any phone, any language, no internet, no app.</p>
     <div class="big-num">
       <span class="lab"><span class="live-dot"></span>CALL NOW</span>
@@ -99,109 +120,130 @@
       <span class="hint">or dial <b>+91 7965 861481</b></span>
     </div>
   </div>
-  <div class="foot"><span>One Number</span><span>Voice AI helpline for Indian government services</span></div>
+  <div class="foot"><span>One Number</span><span>Every service, one call</span></div>
 </section>
 
-<!-- 2 · PROBLEM -->
+<!-- 2 · HOOK: RAMESH -->
 <section class="slide">
+  <div class="tricolor"></div>
+  <div class="kicker">A true story, from last night</div>
+  <h2>Ramesh, a farmer in Ballia, needs a ration card.</h2>
+  <div class="story">
+    <div class="opt bad"><span class="ico">🚌</span><s>A 40 km bus ride to the district office, and a day's wages lost in the queue</s></div>
+    <div class="opt bad"><span class="ico">🤝</span><s>A middleman who charges five hundred rupees to "handle the paperwork"</s></div>
+    <div class="opt bad"><span class="ico">💻</span><s>An online portal, in English, that he cannot read</s></div>
+    <div class="opt good"><span class="ico">📞</span>He dialled One Number and simply talked. Name, village, family details, done. Reference number read back to him twice.<span class="time">2 min 43 sec</span></div>
+  </div>
+  <p class="sub">This was a real call on our live line. The application appeared on the dashboard before he hung up.</p>
+  <div class="foot"><span>One Number</span><span>2</span></div>
+</section>
+
+<!-- 3 · PROBLEM -->
+<section class="slide">
+  <div class="tricolor"></div>
   <div class="kicker">The problem</div>
   <h2>India's services went digital.<br>Half of India didn't.</h2>
   <ul class="points">
     <li><b>~40% of Indians are offline</b> and crores more are on feature phones. Portals and apps simply don't reach them.</li>
     <li>Every service has <b>its own portal, its own app, its own helpline</b>: a maze even for the digitally fluent.</li>
-    <li>Forms and websites assume <b>English and literacy</b>. Welfare schemes go unclaimed because people don't know they exist or whether they qualify.</li>
+    <li>Forms assume <b>English and literacy</b>. Welfare schemes go unclaimed because people don't know they exist or whether they qualify.</li>
     <li>The people who <b>need government schemes the most</b> are the least equipped to navigate them.</li>
   </ul>
-  <div class="foot"><span>One Number</span><span>2</span></div>
+  <div class="foot"><span>One Number</span><span>3</span></div>
 </section>
 
-<!-- 3 · SOLUTION -->
+<!-- 4 · SOLUTION -->
 <section class="slide dark">
   <div class="kicker">The solution</div>
-  <h2>One phone number that <span style="color:#ffb067">does the work</span>,<br>not just answers questions.</h2>
+  <h2>One phone number that <span class="accent">does the work</span>,<br>not just answers questions.</h2>
   <ul class="points">
     <li>Call an <b>ordinary phone number</b> from any phone. A ₹1,000 feature phone works.</li>
     <li>Speak <b>in your own language</b>. The agent understands, asks follow-up questions, and fills the forms for you.</li>
     <li>It's <b>transactional</b>: it files applications, verifies identity with OTP, checks eligibility, and tracks status, end to end, in one call.</li>
     <li><b>No app. No internet. No literacy barrier.</b> If you can make a phone call, you can use every service.</li>
   </ul>
-  <div class="foot"><span>One Number</span><span>3</span></div>
+  <div class="foot"><span>One Number</span><span>4</span></div>
 </section>
 
-<!-- 4 · WHAT IT DOES -->
+<!-- 5 · WHAT IT DOES -->
 <section class="slide">
+  <div class="tricolor"></div>
   <div class="kicker">Live today</div>
   <h2>What you can do in one call</h2>
   <div class="cols c3">
-    <div class="card"><div class="ico">📝</div><h3>Apply for services</h3><p><b>Ayushman Card · PAN Card · Voter ID · Ration Card.</b> The agent collects every field conversationally, confirms, submits, and reads back a reference number.</p></div>
-    <div class="card"><div class="ico">💬</div><h3>Scheme information</h3><p>Ask about <b>any government scheme</b>: benefits, documents needed, and how to apply, answered from a live, editable knowledge base.</p></div>
+    <div class="card"><div class="ico">📝</div><h3>Apply for services</h3><p><b>Ayushman Card · PAN Card · Voter ID · Ration Card.</b> Every field collected conversationally, confirmed, submitted, reference number read back.</p></div>
+    <div class="card"><div class="ico">💬</div><h3>Scheme information</h3><p>Ask about <b>any government scheme</b>: benefits, documents needed, and how to apply, from a live, editable knowledge base.</p></div>
     <div class="card"><div class="ico">✅</div><h3>Eligibility checks</h3><p>The agent asks the qualifying questions and gives a <b>clear verdict with reasons</b>: "you qualify" or "you don't, because…".</p></div>
     <div class="card"><div class="ico">📊</div><h3>Track applications</h3><p>Status lookup by phone number or reference, with <b>OTP verification</b> before private details are shared.</p></div>
     <div class="card"><div class="ico">📄</div><h3>Document validity</h3><p>Check when your driving licence, ration card or certificates <b>expire</b>, and get told if renewal is due.</p></div>
     <div class="card"><div class="ico">🖥️</div><h3>Live dashboard</h3><p>Every submission appears on a <b>real-time web dashboard</b> the moment the call ends. Watch it happen during the demo.</p></div>
   </div>
-  <div class="foot"><span>One Number</span><span>4</span></div>
+  <div class="foot"><span>One Number</span><span>5</span></div>
 </section>
 
-<!-- 5 · TRY IT -->
+<!-- 6 · TRY IT -->
 <section class="slide dark">
   <div class="kicker">Don't take our word for it</div>
   <h2>Call it yourself, right now.</h2>
-  <div style="position:relative;">
-    <div class="big-num" style="margin-top:10px;">
+  <div style="position:relative; display:grid; grid-template-columns: 420px 1fr; gap: 40px; align-items:start;">
+    <div class="big-num" style="margin-top:12px;">
       <span class="lab"><span class="live-dot"></span>LIVE</span>
       <span class="num">📞 0 7965 861481</span>
       <span class="hint">or dial <b>+91 7965 861481</b></span>
     </div>
-    <p class="sub" style="margin-top:30px;">Try saying:</p>
-    <div class="say">«मुझे नया राशन कार्ड बनवाना है»<span class="en">"I want a new ration card". Watch it appear on the dashboard</span></div>
-    <div class="say">«क्या मैं उज्ज्वला योजना के लिए eligible हूँ?»<span class="en">"Am I eligible for Ujjwala Yojana?" It asks follow-ups and gives a verdict</span></div>
-    <div class="say">«मेरी application का status क्या है?»<span class="en">"What's my application status?" OTP-verified lookup</span></div>
-    <p class="sub" style="margin-top:24px;">Dashboard: <b style="color:#7fd8a4">one-number-helpline.onrender.com</b></p>
+    <div>
+      <p class="sub" style="margin-top:0;">Try saying:</p>
+      <div class="say">«मुझे नया राशन कार्ड बनवाना है»<span class="en">"I want a new ration card". Watch it appear on the dashboard.</span></div>
+      <div class="say">«क्या मैं उज्ज्वला योजना के लिए eligible हूँ?»<span class="en">"Am I eligible for Ujjwala Yojana?" It asks follow-ups and gives a verdict.</span></div>
+      <div class="say">«मेरी application का status क्या है?»<span class="en">"What's my application status?" OTP-verified lookup.</span></div>
+    </div>
   </div>
-  <div class="foot"><span>One Number</span><span>5</span></div>
+  <p class="sub" style="margin-top:30px;">Live dashboard: <b class="accent2">one-number-helpline.onrender.com</b></p>
+  <div class="foot"><span>One Number</span><span>6</span></div>
 </section>
 
-<!-- 6 · HOW IT WORKS -->
+<!-- 7 · HOW IT WORKS -->
 <section class="slide">
+  <div class="tricolor"></div>
   <div class="kicker">Under the hood</div>
   <h2>How it works</h2>
   <div class="flow">
-    <div class="node"><div class="ico">📞</div><h4>Any phone</h4><p>PSTN call. Feature phone, no internet</p></div>
+    <div class="node"><div class="ico">📞</div><h4>Any phone</h4><p>Ordinary phone call. Feature phone, no internet</p></div>
     <div class="arr">→</div>
     <div class="node"><div class="ico">🧠</div><h4>Voice AI agent</h4><p>Indic speech-to-text · LLM reasoning · natural Hindi voice</p></div>
     <div class="arr">→</div>
     <div class="node"><div class="ico">🔧</div><h4>7 live tools</h4><p>submit · verify OTP · status · eligibility · schemes · documents</p></div>
     <div class="arr">→</div>
-    <div class="node"><div class="ico">☁️</div><h4>FastAPI on Render</h4><p>Cloud-hosted backend + real-time dashboard</p></div>
+    <div class="node"><div class="ico">☁️</div><h4>Cloud backend</h4><p>FastAPI + real-time dashboard</p></div>
     <div class="arr">→</div>
     <div class="node"><div class="ico">🏛️</div><h4>Gov portal (mock)</h4><p>Applications, OTP SMS, documents, statuses</p></div>
   </div>
-  <div class="cols c2" style="margin-top:26px;">
-    <div class="card"><div class="ico">📚</div><h3>Live knowledge base</h3><p>Schemes are stored in an <b>editable knowledge base with a web editor</b>. Change a scheme's details and the very next phone call answers with the new information. No redeploy, no retraining.</p></div>
+  <div class="cols c2" style="margin-top:22px;">
+    <div class="card"><div class="ico">📚</div><h3>Live knowledge base</h3><p>Schemes live in an <b>editable knowledge base with a web editor</b>. Change a scheme's details and the very next phone call answers with the new information. No redeploy, no retraining.</p></div>
     <div class="card"><div class="ico">🔁</div><h3>Same brain everywhere</h3><p>The browser demo and the phone line share <b>one backend and one knowledge base</b>: what judges see on screen is exactly what callers hear.</p></div>
   </div>
-  <div class="foot"><span>One Number</span><span>6</span></div>
+  <div class="foot"><span>One Number</span><span>7</span></div>
 </section>
 
-<!-- 7 · PROOF -->
+<!-- 8 · PROOF -->
 <section class="slide">
-  <div class="kicker">Measured on real calls, tonight</div>
+  <div class="tricolor"></div>
+  <div class="kicker">Measured on real calls</div>
   <h2>It's not a concept. It's answering calls.</h2>
   <div class="cols c3">
     <div class="card stat"><div class="v">0.3<span>s</span></div><div class="k">average agent response time on live phone calls</div></div>
     <div class="card stat"><div class="v">2<span>m</span> 43<span>s</span></div><div class="k">to complete a full ration card application, end to end, in Hindi</div></div>
     <div class="card stat"><div class="v">✓<span> passed</span></div><div class="k">automated call-quality evaluation: "caller need met"</div></div>
   </div>
-  <div class="cols c3" style="margin-top:22px;">
+  <div class="cols c3" style="margin-top:18px;">
     <div class="card stat"><div class="v">₹4.6<span>/min</span></div><div class="k">all-in running cost. A full application costs less than a bus ticket</div></div>
     <div class="card stat"><div class="v">2<span>+</span></div><div class="k">languages demonstrated live (Hindi + English), on a stack built for 11+ Indian languages</div></div>
     <div class="card stat"><div class="v">24<span>/7</span></div><div class="k">no queues, no office hours, no "please visit the nearest centre"</div></div>
   </div>
-  <div class="foot"><span>One Number</span><span>7</span></div>
+  <div class="foot"><span>One Number</span><span>8</span></div>
 </section>
 
-<!-- 8 · WHY IT WINS -->
+<!-- 9 · WHY IT WINS -->
 <section class="slide dark">
   <div class="kicker">Why this matters</div>
   <h2>A platform, not a demo</h2>
@@ -212,11 +254,12 @@
     <li><b>Domain-agnostic by design</b>: swap the knowledge base and tools and the same engine becomes a bank's, hospital's, or utility's helpline.</li>
     <li><b>Clear path to production</b>: the mock portal maps one-to-one onto real APIs: UMANG, DigiLocker, API Setu.</li>
   </ul>
-  <div class="foot"><span>One Number</span><span>8</span></div>
+  <div class="foot"><span>One Number</span><span>9</span></div>
 </section>
 
-<!-- 9 · ROADMAP -->
+<!-- 10 · ROADMAP -->
 <section class="slide">
+  <div class="tricolor"></div>
   <div class="kicker">What's next</div>
   <h2>From demo to district</h2>
   <div class="cols c3">
@@ -224,35 +267,45 @@
     <div class="card"><div class="ico">🗣️</div><h3>Every Indian language</h3><p>The voice stack covers <b>11+ Indian languages</b>: the same agent, localized knowledge base per state.</p></div>
     <div class="card"><div class="ico">📱</div><h3>Follow-up channels</h3><p>SMS confirmations with reference numbers, <b>WhatsApp status updates</b>, and scheduled callback reminders for renewals.</p></div>
   </div>
-  <p class="sub" style="margin-top:30px;">The pitch to a state government is one sentence: <b style="color:var(--navy)">"Give your citizens one number to call for everything."</b></p>
-  <div class="foot"><span>One Number</span><span>9</span></div>
+  <p class="sub" style="margin-top:26px;">The pitch to a state government is one sentence: <b style="color:var(--navy)">"Give your citizens one number to call for everything."</b></p>
+  <div class="foot"><span>One Number</span><span>10</span></div>
 </section>
 
-<!-- 10 · CLOSE -->
+<!-- 11 · CLOSE -->
 <section class="slide dark">
   <div style="margin:auto; text-align:center; position:relative;">
-    <h1 style="font-size:56px;"><span style="color:#ffb067">हर सेवा,</span> <span style="color:#7fd8a4">एक नंबर पर।</span></h1>
-    <p class="sub" style="margin:18px auto 0;">Every service, on one number.</p>
+    <h1 style="font-size:52px;"><span class="accent">हर सेवा,</span> <span class="accent2">एक नंबर पर।</span></h1>
+    <p class="sub" style="margin:16px auto 0;">Every service, on one number.</p>
     <div class="big-num">
       <span class="lab"><span class="live-dot"></span>CALL NOW</span>
       <span class="num">📞 0 7965 861481</span>
       <span class="hint">or dial <b>+91 7965 861481</b></span>
     </div>
-    <p class="sub" style="margin:26px auto 0; font-size:17px;">One Number · dashboard at one-number-helpline.onrender.com</p>
+    <p class="sub" style="margin:24px auto 0; font-size:16px;">One Number · dashboard at one-number-helpline.onrender.com</p>
   </div>
-  <div class="foot"><span>One Number</span><span>10</span></div>
+  <div class="foot"><span>One Number</span><span>11</span></div>
 </section>
 
-<div class="counter" id="counter">1 / 10</div>
+<div class="counter" id="counter">1 / 11</div>
 
 <script>
 const slides = [...document.querySelectorAll('.slide')];
 let cur = 0;
+
+function isPrinting() { return window.matchMedia && window.matchMedia('print').matches; }
+
+function fit() {
+  if (!document.body.classList.contains('screen')) return;
+  const s = Math.min(window.innerWidth / 1280, window.innerHeight / 800);
+  slides.forEach(sl => { sl.style.transform = `translate(-50%, -50%) scale(${s})`; });
+}
+
 function show(i) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   slides.forEach((s, j) => s.classList.toggle('active', j === cur));
   document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
 }
+
 document.addEventListener('keydown', e => {
   if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
   if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
@@ -260,7 +313,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'End') show(slides.length - 1);
 });
 document.addEventListener('click', e => { if (!e.target.closest('a')) show(cur + 1); });
-show(parseInt(new URLSearchParams(location.search).get('slide') || '1', 10) - 1);
+window.addEventListener('resize', fit);
+window.addEventListener('beforeprint', () => { document.body.classList.remove('screen'); });
+window.addEventListener('afterprint', () => { document.body.classList.add('screen'); fit(); });
+
+const params = new URLSearchParams(location.search);
+if (params.get('print') !== '1') {
+  document.body.classList.add('screen');
+  fit();
+  show(parseInt(params.get('slide') || '1', 10) - 1);
+}
 </script>
 </body>
 </html>
