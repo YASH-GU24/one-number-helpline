@@ -1,0 +1,43 @@
+[Script Info]
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, BorderStyle
+Style: Agent,Arial Unicode MS,46,&H00FFFFFF,&H00000000,&H88000000,-1,2,1,2,120,120,120,1
+Style: Caller,Arial Unicode MS,46,&H0067B0FF,&H00000000,&H88000000,-1,2,1,2,120,120,120,1
+Style: En,Arial Unicode MS,30,&H00D0D8E8,&H00000000,&H88000000,0,2,1,2,120,120,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:24.09,0:00:27.46,Caller,,0,0,0,,Caller: मुझे अपने लिए आयुष्मान कार्ड बनवाना है।
+Dialogue: 1,0:00:24.09,0:00:27.46,En,,0,0,0,,I want to get an Ayushman card.
+Dialogue: 0,0:00:27.48,0:00:34.16,Agent,,0,0,0,,Agent: मैं इसमें आपकी पूरी help करूँगी। क्या मैं आपका नाम जान सकती हूँ?
+Dialogue: 1,0:00:27.48,0:00:34.16,En,,0,0,0,,I'll help you with that. May I know your name?
+Dialogue: 0,0:00:34.18,0:00:36.55,Caller,,0,0,0,,Caller: मेरा नाम है रमेश कुमार।
+Dialogue: 1,0:00:34.18,0:00:36.55,En,,0,0,0,,My name is Ramesh Kumar.
+Dialogue: 0,0:00:36.57,0:00:44.56,Agent,,0,0,0,,Agent: नमस्ते रमेश जी। सबसे पहले बताइए, आपकी उम्र कितनी है?
+Dialogue: 1,0:00:36.57,0:00:44.56,En,,0,0,0,,Hello Ramesh ji. First, how old are you?
+Dialogue: 0,0:00:44.58,0:00:46.76,Caller,,0,0,0,,Caller: मेरी उम्र 24 साल।
+Dialogue: 1,0:00:44.58,0:00:46.76,En,,0,0,0,,I am 24 years old.
+Dialogue: 0,0:00:46.78,0:00:50.56,Agent,,0,0,0,,Agent: और आपके परिवार में कुल कितने members हैं?
+Dialogue: 1,0:00:46.78,0:00:50.56,En,,0,0,0,,And how many members in your family?
+Dialogue: 0,0:00:50.58,0:00:51.92,Caller,,0,0,0,,Caller: चार।
+Dialogue: 1,0:00:50.58,0:00:51.92,En,,0,0,0,,Four.
+Dialogue: 0,0:00:51.94,0:00:56.18,Agent,,0,0,0,,Agent: ठीक है। अब आप मुझे अपने गाँव का नाम बता दीजिए।
+Dialogue: 1,0:00:51.94,0:00:56.18,En,,0,0,0,,Okay. Now tell me your village.
+Dialogue: 0,0:00:56.27,0:01:09.79,Agent,,0,0,0,,Agent: एक बार मैं सारी जानकारी दोहरा देती हूँ… रमेश कुमार, 24 साल, 4 members, धौलपुर, बलिया, उत्तर प्रदेश। क्या सब सही है?
+Dialogue: 1,0:00:56.27,0:01:09.79,En,,0,0,0,,Let me read everything back… Ramesh Kumar, 24, 4 members, Dholpur, Ballia, UP. All correct?
+Dialogue: 0,0:01:09.81,0:01:10.97,Caller,,0,0,0,,Caller: हाँ।
+Dialogue: 1,0:01:09.81,0:01:10.97,En,,0,0,0,,Yes.
+Dialogue: 0,0:01:10.99,0:01:27.23,Agent,,0,0,0,,Agent: आपका application जमा हो गया है। आपका reference number है APP-2026-06338।
+Dialogue: 1,0:01:10.99,0:01:27.23,En,,0,0,0,,Your application is submitted. Your reference number is APP-2026-06338.
+Dialogue: 0,0:01:50.48,0:01:53.59,Caller,,0,0,0,,Caller: मैं प्रधानमंत्री आवास योजना के बारे में जानना चाहता हूँ।
+Dialogue: 1,0:01:50.48,0:01:53.59,En,,0,0,0,,I want to know about PM Awas Yojana.
+Dialogue: 0,0:01:53.61,0:02:01.45,Agent,,0,0,0,,Agent: जिन परिवारों के पास पक्का घर नहीं है, उन्हें घर बनाने के लिए मदद मिलती है…
+Dialogue: 1,0:01:53.61,0:02:01.45,En,,0,0,0,,Families without a pucca house get help to build one…
+Dialogue: 0,0:02:01.68,0:02:04.98,Caller,,0,0,0,,Caller: मेरे पास पहले से पक्का घर है, तो क्या मैं फायदा उठा सकता हूँ?
+Dialogue: 1,0:02:01.68,0:02:04.98,En,,0,0,0,,I already have a pucca house. Can I still benefit?
+Dialogue: 0,0:02:05.00,0:02:17.70,Agent,,0,0,0,,Agent: नहीं, अगर आपके पास पहले से पक्का घर है, तो आप इस योजना का फायदा नहीं उठा सकते। यह मदद सिर्फ उनके लिए है जिनके पास घर नहीं है।
+Dialogue: 1,0:02:05.00,0:02:17.70,En,,0,0,0,,No. If you already own a pucca house, you are not eligible. It is only for families without a home.

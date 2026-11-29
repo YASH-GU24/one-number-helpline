@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(115deg, #1b2a4a 0%, #243a63 55%, #1d4a35 100%); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: relative; }
+  body::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(1200px 440px at 85% -10%, rgba(232,115,26,.35), transparent 65%),
+                radial-gradient(1000px 400px at 10% 120%, rgba(29,122,70,.45), transparent 65%); }
+  .wrap { position: relative; text-align: center; margin-top: 120px; }
+  .ring { width: 230px; height: 230px; border-radius: 50%; margin: 0 auto 44px;
+    background: rgba(255,255,255,.08); border: 3px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center; font-size: 100px;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.05), 0 0 0 58px rgba(255,255,255,.03); }
+  h1 { font-size: 64px; letter-spacing: .5px; }
+  h1 .s { color: #ffb067; } h1 .g { color: #7fd8a4; }
+  .num { font-size: 46px; font-weight: 900; margin-top: 18px; letter-spacing: 2px; }
+  .label { display: inline-block; margin-top: 30px; font-size: 30px; font-weight: 700;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 40px; padding: 14px 38px; }
+  .label .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #e5484d; margin-right: 14px; vertical-align: 2px; }
+  .sub2 { margin-top: 16px; font-size: 24px; color: #b9c5dd; }
+
+  /* verdict variant */
+  .verdict-card { position: relative; margin-top: 150px; background: #fff; color: #22304a; border-radius: 28px; padding: 70px 90px; text-align: center; max-width: 1240px; }
+  .verdict-card .scheme { font-size: 30px; font-weight: 700; color: #70809c; letter-spacing: 1px; }
+  .verdict-card .v { font-size: 74px; font-weight: 900; color: #c23b3b; margin: 26px 0 18px; }
+  .verdict-card .v.ok { color: #1d7a46; }
+  .verdict-card .why { font-size: 32px; line-height: 1.5; color: #22304a; }
+  .verdict-card .why b { color: #1b2a4a; }
+  .src { margin-top: 28px; font-size: 22px; color: #70809c; }
+
+  /* close variant */
+  .close-h { font-size: 92px; margin-top: 40px; }
+  .close-sub { font-size: 32px; color: #b9c5dd; margin-top: 22px; }
+  .numcard { display: inline-block; margin-top: 56px; background: #fff; color: #1b2a4a; border-radius: 26px; padding: 36px 80px; }
+  .numcard .lab { display: block; font-size: 20px; font-weight: 800; letter-spacing: 4px; color: #e8731a; }
+  .numcard .n { font-size: 72px; font-weight: 900; letter-spacing: 2px; }
+  .numcard .alt { display: block; font-size: 24px; color: #70809c; margin-top: 8px; }
+  .numcard .alt b { color: #1b2a4a; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const kind = q.get('kind') || 'call';
+if (kind === 'call') {
+  document.body.innerHTML += `
+  <div class="wrap">
+    <div class="ring">📞</div>
+    <h1><span class="s">One Number</span> · <span class="g">सेवा सहायक</span></h1>
+    <div class="num">0 7965 861481</div>
+    <div class="label"><span class="dot"></span>${q.get('label') || 'Live call'}</div>
+    <div class="sub2">${q.get('sub') || 'Recorded on the live helpline'}</div>
+  </div>`;
+} else if (kind === 'verdict') {
+  document.body.innerHTML += `
+  <div class="verdict-card">
+    <div class="scheme">प्रधानमंत्री आवास योजना · PM Awas Yojana (Gramin)</div>
+    <div class="v">✗ Not eligible</div>
+    <div class="why">Reason given on the call: <b>the caller already owns a pucca house.</b><br>
+    The scheme is only for families without one.</div>
+    <div class="src">Verdict from the rules engine, stated with the reason. No guesswork.</div>
+  </div>`;
+} else if (kind === 'close') {
+  document.body.innerHTML += `
+  <div class="wrap" style="margin-top:170px;">
+    <div class="close-h"><span class="s">हर सेवा,</span> <span class="g">एक नंबर पर।</span></div>
+    <div class="close-sub">Every service, on one number.</div>
+    <div class="numcard">
+      <span class="lab">CALL NOW</span>
+      <span class="n">📞 0 7965 861481</span>
+      <span class="alt">or dial <b>+91 7965 861481</b></span>
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
