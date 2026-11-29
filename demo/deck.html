@@ -103,6 +103,9 @@
     .slide { display: flex !important; page-break-after: always; break-inside: avoid; }
     .slide:last-of-type { page-break-after: avoid; }
     body.screen .slide { position: static; transform: none !important; }
+    /* PDF viewers often rasterize shadows as solid blocks; draw borders instead */
+    * { box-shadow: none !important; text-shadow: none !important; }
+    .big-num { border: 1px solid #c9d2e0; }
   }
 </style>
 </head>
